@@ -23,6 +23,8 @@ The PRD suggests Flutter for iOS and React for web, and asks for that to be vali
 
 **Recommendation: A.** It satisfies the PRD's own principle of "shared domain definitions and API contracts across clients", which B can only approximate. Screens are still designed separately for each platform; only logic and design tokens are shared. If you prefer Flutter, everything else in this plan still holds, but the shared packages must be written a second time in Dart, with shared JSON test cases to catch drift.
 
+**Zero-budget update.** Option A was approved, with no money to spend. The web app is built first and installed on iPhones from Safari; the Expo app follows only if an Apple membership becomes worthwhile. Where this document mentions paid services or the iOS app, [free-plan limits](07-risks-and-gaps.md#72-running-at-no-cost) takes precedence.
+
 ## 1.3 System overview
 
 ```mermaid

@@ -40,7 +40,7 @@ Size is relative effort, not a time estimate. Each milestone ends with a working
 | **M7 Vault and notes** | Folders, versions, Locked files, expiry, notes, bookmarks, content search | L | Files stay private unless shared; revoking works; an outside review of the Locked encryption is complete *(11)* |
 | **M8 Health and integrations** | Manual health, Apple Health, calendar connection | M | Works fully with every permission denied |
 | **M9 AI and automation** | Assistant, consent, previews, briefing, semantic search, rules | L | Permission and injection tests pass; nothing is saved without confirmation *(10)* |
-| **Launch hardening** | Security review, load and accessibility tests, restore drill, App Store | M | All 12 PRD criteria pass on staging with a restore from backup proven |
+| **Launch hardening** | Security review, load and accessibility tests, restore drill, web release | M | All 12 PRD criteria pass on staging with a restore from backup proven |
 | **M10 Rental** | Units, tenancies, rent, deposits | L | Approved separately |
 
 **First useful release:** end of M2, for your family through TestFlight and the web. It covers accounts, spending, reminders and sharing. Use it for real before building M3, because that will teach us more than any further planning.
@@ -56,7 +56,20 @@ Size is relative effort, not a time estimate. Each milestone ends with a working
 
 Each step is its own pull request.
 
-## 6.4 Testing
+## 6.4 Progress
+
+**Milestone 0, web: complete.** Repository, automated checks, database foundation, sign-in, two-step sign-in, household setup, invitations, roles, removal and ownership transfer.
+
+| Planned for M0 | Status |
+|---|---|
+| iOS app | Postponed: zero budget. Shared packages contain no web-only code |
+| Custom domain | Replaced by a free forwarding address in M1 |
+| Online project | Needs your free accounts; steps in [setup](../setup.md) |
+| Per-module access for members | Moved to M1, when there are modules to restrict |
+
+**Added to M1:** export for a departing member and the 30-day deletion job. Removing someone already hides their private records from everyone, but nothing deletes them yet. **Added to M2:** encrypted backups and a tested restore.
+
+## 6.5 Testing
 
 | Level | Tool | Covers |
 |---|---|---|

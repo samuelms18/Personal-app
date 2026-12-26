@@ -7,7 +7,7 @@
 | 1 | **Scope.** Ten modules on two platforms is several products | High | High | Release after M2; approve each milestone; stop at any point with something useful |
 | 2 | Private data shown to the wrong family member | Medium | Severe | One policy in one place; permission tests required in CI |
 | 3 | Sync loses or duplicates data | Medium | Severe | Built from M1, simulated-device tests, conflicts always visible |
-| 4 | Backend domain blocked again in India | Medium | High | Own domain from day one; offline support; tested re-routing |
+| 4 | Backend domain blocked again in India | Medium | High | Free forwarding address (7.2); offline support; tested re-routing |
 | 5 | Wrong financial figures | Medium | High | Balanced ledger, randomised tests, hand-checked examples, reconciliation |
 | 6 | Public repository exposes a secret or design detail | Medium | High | Make it private; secret scanning |
 | 7 | Locked files lost with a forgotten passphrase | Medium | High | Recovery key that must be confirmed; Standard is the default |
@@ -16,16 +16,27 @@
 | 10 | AI cost, errors or hostile text in documents | Medium | Medium | Read and propose only; limits; database does the maths |
 | 11 | App Store review (health data, account deletion, sign-in options) | Medium | Medium | Checked at M1 and M8, not at submission |
 | 12 | Reliance on one maintainer and one vendor | Medium | Medium | Plain Postgres, migrations in the repository, independent encrypted backups |
+| 13 | Free plan has no backups; a mistake or closure loses everything | Medium | Severe | Own encrypted backups, restore-tested before M2 data |
+| 14 | iPhone removes the web app's stored data | Medium | Medium | Server holds the truth; unsynced count always visible; persistent storage requested |
 
-## 7.2 Running costs
+## 7.2 Running at no cost
 
-| Item | Cost | Needed |
+| Need | Free choice | Limit, and how we handle it |
 |---|---|---|
-| Supabase Free | $0 | Development. Idle projects pause after a week and there are no backups, so it is unsuitable for real family data |
-| Supabase Pro | From $25 a month | From the first real data (end of M2). Daily backups kept 7 days |
-| Point-in-time recovery | From $100 a month | Not recommended at family scale; use daily backups plus our own export |
-| Apple Developer Program | $99 a year | Push notifications and TestFlight, so by M2 |
-| Domain, email, custom-domain add-on, AI usage | Varies | Confirm prices when we reach them |
+| Database, sign-in, files | Supabase Free | 500 MB database, 1 GB files, 5 GB transfer a month. Ample for records; photos are compressed and files capped at 5 MB |
+| Idle projects pause after 7 days | – | Opening the app weekly avoids it. The backup job below also keeps it active. A paused project can be resumed by hand |
+| **No backups on the free plan** | Scheduled job on GitHub, encrypted before upload | **Must exist and be restore-tested before real data goes in (M2)** |
+| Web hosting | Cloudflare Pages, free `pages.dev` address | No custom domain needed |
+| Supabase domain blocked in India again | Cloudflare Worker forwarding to Supabase, on a free `workers.dev` address | Added in M1. Clients read the address from configuration |
+| iPhone app | Web app added to the Home Screen | No App Store. See below |
+| Invitations | A link sent by WhatsApp or similar | No email service needed |
+| Password-reset email | Supabase's built-in sender only reaches the project owner's team | Connect a free Gmail sender, or the owner resets it from the Supabase dashboard |
+| Notifications | Web push from the installed web app | Needs a device test in M1 |
+| AI assistant | None that suits private family data | Optional. Decide at M9 |
+
+**Why not a native iPhone app now?** With a free Apple account, an installed app stops working after 7 days and must be reinstalled from a computer, on at most three devices. Push notifications need the paid programme. That is not workable for a family. Apple Health and iPhone widgets need the native app, so they wait too.
+
+Free limits can change at any time. Because everything is plain Postgres with an independent backup, moving elsewhere stays possible.
 
 ## 7.3 Missing or unclear in the PRD
 
@@ -44,7 +55,7 @@ Each has a proposed default. Unless you object, the default stands.
 | Financial year | April to March, configurable |
 | Foreign currency | Rate entered by hand; no live rates in the first release |
 | Bank data | Manual and CSV only. No reading of SMS or email |
-| Attachment limits | 25 MB a file, 5 GB a household; PDF, JPEG, PNG, HEIC |
+| Attachment limits | 5 MB a file and 1 GB in total on the free plan; PDF, JPEG, PNG, HEIC |
 | Deleted items | 30 days in Trash |
 | Android | Not planned. Stack option A leaves it open |
 | Home and Lock Screen widgets, Siri | Not in the PRD. Candidates after M4 |
