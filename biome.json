@@ -1,0 +1,23 @@
+{
+  "files": { "includes": ["**", "!**/dist", "!**/theme.css", "!**/*.types.ts", "!supabase", "!docs"] },
+  "formatter": { "indentStyle": "space", "lineWidth": 110 },
+  "javascript": { "formatter": { "quoteStyle": "single", "semicolons": "asNeeded" } },
+  "css": { "parser": { "tailwindDirectives": true } },
+  "overrides": [
+    {
+      "includes": ["apps/web/src/screens/**", "apps/web/src/ui/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": { "@supabase/supabase-js": "Screens use @mylife/api, never Supabase directly." }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
